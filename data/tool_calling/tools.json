@@ -1,0 +1,264 @@
+[
+  {
+    "name": "get_weather",
+    "description": "Prognoza pogody dla miasta na wskazany dzień.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "Nazwa miasta w mianowniku, np. Kraków",
+          "x-match": "exact"
+        },
+        "date": {
+          "type": "string",
+          "description": "Data w formacie RRRR-MM-DD",
+          "x-match": "date"
+        }
+      },
+      "required": [
+        "city",
+        "date"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_air_quality",
+    "description": "Aktualna jakość powietrza (poziom smogu) w mieście.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "Nazwa miasta w mianowniku, np. Kraków",
+          "x-match": "exact"
+        }
+      },
+      "required": [
+        "city"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_events",
+    "description": "Wyszukuje wydarzenia kulturalne i sportowe w mieście.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "Nazwa miasta w mianowniku, np. Kraków",
+          "x-match": "exact"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "koncert",
+            "teatr",
+            "wystawa",
+            "sport",
+            "warsztaty"
+          ],
+          "description": "Rodzaj wydarzenia",
+          "x-match": "exact"
+        },
+        "date": {
+          "type": "string",
+          "description": "Dzień wydarzenia (opcjonalnie), RRRR-MM-DD",
+          "x-match": "date"
+        }
+      },
+      "required": [
+        "city",
+        "category"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "book_table",
+    "description": "Rezerwuje stolik w restauracji.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "restaurant": {
+          "type": "string",
+          "description": "Nazwa restauracji",
+          "x-match": "text"
+        },
+        "date": {
+          "type": "string",
+          "description": "Data w formacie RRRR-MM-DD",
+          "x-match": "date"
+        },
+        "time": {
+          "type": "string",
+          "description": "Godzina w formacie GG:MM",
+          "x-match": "time"
+        },
+        "people": {
+          "type": "integer",
+          "description": "Liczba osób",
+          "x-match": "integer"
+        }
+      },
+      "required": [
+        "restaurant",
+        "date",
+        "time",
+        "people"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_reminder",
+    "description": "Ustawia przypomnienie o wskazanej porze.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Treść przypomnienia",
+          "x-match": "text"
+        },
+        "date": {
+          "type": "string",
+          "description": "Data w formacie RRRR-MM-DD",
+          "x-match": "date"
+        },
+        "time": {
+          "type": "string",
+          "description": "Godzina w formacie GG:MM",
+          "x-match": "time"
+        }
+      },
+      "required": [
+        "text",
+        "date",
+        "time"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_calendar_event",
+    "description": "Dodaje wydarzenie do kalendarza.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Tytuł wydarzenia",
+          "x-match": "text"
+        },
+        "date": {
+          "type": "string",
+          "description": "Data w formacie RRRR-MM-DD",
+          "x-match": "date"
+        },
+        "start_time": {
+          "type": "string",
+          "description": "Godzina w formacie GG:MM",
+          "x-match": "time"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "description": "Czas trwania w minutach",
+          "x-match": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "date",
+        "start_time",
+        "duration_minutes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "convert_units",
+    "description": "Przelicza wartość z jednej jednostki na inną.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "Wartość",
+          "x-match": "number"
+        },
+        "from_unit": {
+          "type": "string",
+          "enum": [
+            "km",
+            "mi",
+            "kg",
+            "lb",
+            "l",
+            "gal",
+            "C",
+            "F"
+          ],
+          "description": "Jednostka źródłowa",
+          "x-match": "exact"
+        },
+        "to_unit": {
+          "type": "string",
+          "enum": [
+            "km",
+            "mi",
+            "kg",
+            "lb",
+            "l",
+            "gal",
+            "C",
+            "F"
+          ],
+          "description": "Jednostka docelowa",
+          "x-match": "exact"
+        }
+      },
+      "required": [
+        "value",
+        "from_unit",
+        "to_unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "translate_text",
+    "description": "Tłumaczy tekst na wskazany język.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Tekst do przetłumaczenia",
+          "x-match": "text"
+        },
+        "target_language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "de",
+            "uk",
+            "fr",
+            "es",
+            "it"
+          ],
+          "description": "Kod języka docelowego (ISO 639-1)",
+          "x-match": "exact"
+        }
+      },
+      "required": [
+        "text",
+        "target_language"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

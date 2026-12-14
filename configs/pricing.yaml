@@ -1,0 +1,40 @@
+# List prices in USD per 1 million tokens (standard tier, short context, no caching or batch).
+# Each entry names its source and the date it was checked. A model without an entry gets cost
+# "n/a" in the leaderboard, never 0. Periods are tried in order; `until` is inclusive.
+
+currency: USD
+per_tokens: 1000000
+
+prices:
+  claude-opus-5-5:
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked: 2026-12-11
+    periods:
+      - {input: 4.00, output: 20.00}
+
+  gemini-3.8-flash:
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+    checked: 2026-12-11
+    note: Global endpoint. Introductory price until 2026-12-31, list price from 2027-01-01.
+    periods:
+      - {until: 2026-12-31, input: 0.75, output: 3.75}
+      - {input: 1.50, output: 7.50}
+
+  gpt-6.2-sol:
+    source: https://developers.openai.com/api/docs/pricing
+    checked: 2026-12-11
+    periods:
+      - {input: 2.00, output: 10.00}
+
+  mistral-large-3-bedrock:
+    source: https://aws.amazon.com/bedrock/pricing/
+    checked: 2026-12-11
+    note: US East (N. Virginia), US East (Ohio), US West (Oregon).
+    periods:
+      - {input: 0.50, output: 1.50}
+
+  local:
+    source: runs on the local machine
+    checked: 2026-12-11
+    periods:
+      - {input: 0.0, output: 0.0}

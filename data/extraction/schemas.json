@@ -1,0 +1,145 @@
+{
+  "event": {
+    "description": "Ogłoszenie o wydarzeniu",
+    "fields": {
+      "event_name": {
+        "type": "string",
+        "description": "nazwa wydarzenia"
+      },
+      "city": {
+        "type": "city",
+        "description": "miasto wydarzenia, w mianowniku"
+      },
+      "date": {
+        "type": "date",
+        "description": "data wydarzenia"
+      },
+      "start_time": {
+        "type": "time",
+        "description": "godzina rozpoczęcia"
+      },
+      "price_pln": {
+        "type": "number",
+        "description": "cena udziału w złotych; 0, jeśli wstęp jest wolny"
+      },
+      "contact_email": {
+        "type": "string",
+        "description": "adres e-mail do zapisów"
+      },
+      "max_participants": {
+        "type": "integer",
+        "description": "maksymalna liczba uczestników"
+      }
+    }
+  },
+  "rental": {
+    "description": "Ogłoszenie o wynajmie mieszkania",
+    "fields": {
+      "city": {
+        "type": "city",
+        "description": "miasto, w mianowniku"
+      },
+      "district": {
+        "type": "city",
+        "description": "dzielnica, w mianowniku"
+      },
+      "area_m2": {
+        "type": "number",
+        "description": "powierzchnia w metrach kwadratowych"
+      },
+      "rooms": {
+        "type": "integer",
+        "description": "liczba pokoi"
+      },
+      "rent_pln": {
+        "type": "number",
+        "description": "miesięczny czynsz najmu w złotych"
+      },
+      "deposit_pln": {
+        "type": "number",
+        "description": "kaucja w złotych"
+      },
+      "available_from": {
+        "type": "date",
+        "description": "od kiedy mieszkanie jest wolne"
+      },
+      "pets_allowed": {
+        "type": "boolean",
+        "description": "czy zwierzęta są akceptowane"
+      }
+    }
+  },
+  "job": {
+    "description": "Oferta pracy",
+    "fields": {
+      "position": {
+        "type": "string",
+        "description": "nazwa stanowiska"
+      },
+      "city": {
+        "type": "city",
+        "description": "miasto biura, w mianowniku"
+      },
+      "work_mode": {
+        "type": "enum",
+        "values": [
+          "zdalna",
+          "hybrydowa",
+          "stacjonarna"
+        ],
+        "description": "tryb pracy"
+      },
+      "salary_min_pln": {
+        "type": "number",
+        "description": "dolna granica wynagrodzenia"
+      },
+      "salary_max_pln": {
+        "type": "number",
+        "description": "górna granica wynagrodzenia"
+      },
+      "contract_type": {
+        "type": "enum",
+        "values": [
+          "umowa o pracę",
+          "B2B",
+          "umowa zlecenie"
+        ],
+        "description": "forma zatrudnienia"
+      },
+      "application_deadline": {
+        "type": "date",
+        "description": "termin nadsyłania zgłoszeń"
+      }
+    }
+  },
+  "service": {
+    "description": "Zgłoszenie reklamacyjne lub serwisowe",
+    "fields": {
+      "product": {
+        "type": "string",
+        "description": "nazwa produktu"
+      },
+      "serial_number": {
+        "type": "string",
+        "description": "numer seryjny"
+      },
+      "purchase_date": {
+        "type": "date",
+        "description": "data zakupu"
+      },
+      "requested_resolution": {
+        "type": "enum",
+        "values": [
+          "naprawa",
+          "wymiana",
+          "zwrot"
+        ],
+        "description": "czego oczekuje klient"
+      },
+      "pickup_city": {
+        "type": "city",
+        "description": "miasto, z którego kurier ma odebrać urządzenie, w mianowniku"
+      }
+    }
+  }
+}

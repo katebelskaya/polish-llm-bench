@@ -1,0 +1,59 @@
+[project]
+name = "polish-llm-bench"
+version = "0.1.0"
+description = "An open benchmark of LLMs on Polish-language tasks: reading comprehension, summarization, extraction and tool calling."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Katsiaryna Belskaya" }]
+requires-python = ">=3.11"
+keywords = ["llm", "benchmark", "evaluation", "polish", "nlp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Polish",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "sacrebleu>=2.4",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic[bedrock]>=2.20"]
+openai = ["openai>=3.60"]
+vertex = ["google-genai>=3.9"]
+bedrock = ["boto3>=1.44"]
+live = ["polish-llm-bench[anthropic,openai,vertex,bedrock]"]
+
+[project.scripts]
+plbench = "polish_llm_bench.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "rouge-score>=0.1.2",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/polish_llm_bench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".cache", "runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# Polish text uses typographic quotes and dashes on purpose.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not network'"
+markers = ["network: needs internet access (excluded by default)"]

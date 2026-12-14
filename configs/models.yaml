@@ -1,0 +1,89 @@
+# Model registry. Checked against the providers' model lists on 2026-12-11; edit the ids as
+# providers release new models. `plbench models` shows what live mode needs for each entry.
+#
+# Fields: name (display), provider (adapter), model (provider model id), model_env (take the id
+# from an env variable instead), base_url_env / api_key_env (OpenAI-compatible servers),
+# tool_mode (native | prompt), token_param, max_output_tokens (overrides the task default),
+# params (passed through to the request), pricing (key in pricing.yaml; null = no list price).
+
+models:
+  - name: gemini-3.8-flash
+    provider: vertex
+    model: gemini-3.8-flash
+    max_output_tokens: 16000
+    pricing: gemini-3.8-flash
+
+  - name: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    max_output_tokens: 16000
+    params:
+      output_config: {effort: medium}
+    pricing: claude-opus-5-5
+
+  - name: claude-opus-5-5-bedrock
+    provider: anthropic_bedrock
+    model: anthropic.claude-opus-5-5
+    max_output_tokens: 16000
+    params:
+      output_config: {effort: medium}
+    pricing: null
+    notes: Bedrock bills Claude at its own rates; add them to pricing.yaml to get costs.
+
+  - name: gpt-6.2-sol
+    provider: openai
+    model: gpt-6.2-sol
+    max_output_tokens: 16000
+    pricing: gpt-6.2-sol
+
+  - name: gpt-6.2-sol-azure
+    provider: azure_openai
+    model: gpt-6.2-sol
+    model_env: AZURE_OPENAI_DEPLOYMENT
+    max_output_tokens: 16000
+    pricing: null
+    notes: Azure prices depend on the deployment type and region.
+
+  - name: llama-4-maverick
+    provider: bedrock
+    model: us.meta.llama4-maverick-17b-instruct-v1:0
+    max_output_tokens: 4096
+    params: {temperature: 0.0}
+    pricing: null
+    notes: No price checked for this run; Bedrock lists it per region.
+
+  - name: mistral-large-3
+    provider: bedrock
+    model: mistral.mistral-large-3-675b-instruct
+    max_output_tokens: 4096
+    params: {temperature: 0.0}
+    pricing: mistral-large-3-bedrock
+
+  - name: bielik-11b-v3.2
+    provider: openai_compatible
+    model: speakleash/Bielik-11B-v3.2-Instruct
+    base_url_env: BIELIK_BASE_URL
+    api_key_env: BIELIK_API_KEY
+    token_param: max_tokens
+    tool_mode: prompt
+    max_output_tokens: 4096
+    params: {temperature: 0.0}
+    pricing: null
+    notes: Self-hosted; cost is your server time, not a token price.
+
+  - name: pllum-12b-chat
+    provider: openai_compatible
+    model: CYFRAGOVPL/PLLuM-12B-chat-2512
+    base_url_env: PLLUM_BASE_URL
+    api_key_env: PLLUM_API_KEY
+    token_param: max_tokens
+    tool_mode: prompt
+    max_output_tokens: 4096
+    params: {temperature: 0.0}
+    pricing: null
+    notes: Self-hosted; cost is your server time, not a token price.
+
+  - name: heuristic-baseline
+    provider: heuristic
+    model: rules
+    pricing: local

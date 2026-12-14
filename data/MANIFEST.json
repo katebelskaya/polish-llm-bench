@@ -1,0 +1,58 @@
+{
+  "files": {
+    "qa/poquad_sample.jsonl": {
+      "sha256": "22703dd2c04ba85dc6687c83294a1d200dd956ae7eff01da0c16e10912843823",
+      "items": 50,
+      "source": "PoQuAD",
+      "homepage": "https://huggingface.co/datasets/clarin-pl/poquad",
+      "repo": "clarin-pl/poquad",
+      "revision": "a60f228d836fbbf990d11b4590c60b3e7f2aec2d",
+      "upstream_file": "poquad-dev.json",
+      "upstream_sha256": "4cc6579a8cecd6ccd25dd7c9c23dd979faac0074cce299fff4a84d0e6eae1e4e",
+      "license": "CC BY 4.0 (dataset card); contexts are Polish Wikipedia text, CC BY-SA",
+      "selection": "SPEC.md §2.1"
+    },
+    "summarization/eurlexsum_pl_sample.jsonl": {
+      "sha256": "4f1569806d8e1fc41ea4bfd6c2aaa745a8fbc7c44817ef4f4f6449bcae230e75",
+      "items": 20,
+      "source": "EUR-Lex-Sum (Polish)",
+      "homepage": "https://huggingface.co/datasets/dennlinger/eur-lex-sum",
+      "repo": "dennlinger/eur-lex-sum",
+      "revision": "33ecb2d630298e3f912d067aaaa71aaf4ee92404",
+      "upstream_file": "data/polish/test.json",
+      "upstream_sha256": "8baa386c77db1970a3c5f78d83306769120dc3469e3e3caf3465431f4b567f89",
+      "license": "CC BY 4.0 (card metadata); the card text says CC BY-SA 4.0, so the sample is shared under CC BY-SA 4.0",
+      "selection": "SPEC.md §2.2"
+    },
+    "extraction/synthetic_docs.jsonl": {
+      "sha256": "c76cccc70904545b510813bf7ca22da182a0ebd23d70b95f509380f4aab3f8ac",
+      "items": 40,
+      "source": "synthetic",
+      "generator": "polish_llm_bench.data.synth_extraction",
+      "seed": 2026,
+      "license": "Apache-2.0 (generated in this repository; all names fictional)"
+    },
+    "tool_calling/requests.jsonl": {
+      "sha256": "52061d000162ec633c91790d0f5f28f9f1aeb8c4dfd73f705e3078967ff07426",
+      "items": 60,
+      "source": "synthetic",
+      "generator": "polish_llm_bench.data.synth_tools",
+      "seed": 2026,
+      "license": "Apache-2.0 (generated in this repository; all names fictional)"
+    },
+    "extraction/schemas.json": {
+      "sha256": "c758a1aadd1136146be99c56f2f3103e7cfc8ce83d3af938963ff4075e2867ba",
+      "source": "synthetic",
+      "generator": "polish_llm_bench.data.synth_extraction",
+      "seed": 2026,
+      "license": "Apache-2.0 (generated in this repository; all names fictional)"
+    },
+    "tool_calling/tools.json": {
+      "sha256": "63ec45ef0206f62f050e5ecf25b7c9587bfbadbacaebbd79be6beb65637c3b6d",
+      "source": "synthetic",
+      "generator": "polish_llm_bench.data.synth_tools",
+      "seed": 2026,
+      "license": "Apache-2.0 (generated in this repository; all names fictional)"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python and dependencies
+        run: |
+          uv python install 3.12
+          uv sync --all-extras --locked
+
+      - name: Lint
+        run: make lint
+
+      - name: Tests (offline)
+        run: make test
+
+      - name: Demo smoke test (offline, no keys)
+        run: make demo
+
+      - name: Keep the demo leaderboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-leaderboard
+          path: runs/demo/leaderboard.*
